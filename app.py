@@ -921,3 +921,17 @@ with tab2:
                     "Pour les analyses batch, seuls des résultats chiffrés sont affichés. "
                     "Aucun commentaire détaillé par site n'est généré pour éviter un rapport trop volumineux."
                 )
+import streamlit as st
+from supabase_client import get_supabase_client
+
+st.title("🔌 Test connexion Supabase")
+
+if st.button("Tester Supabase"):
+    try:
+        supabase = get_supabase_client()
+        data = supabase.table("sites").select("*").limit(1).execute()
+        st.success("Connexion OK ✔ Supabase fonctionne !")
+        st.json(data.data)
+    except Exception as e:
+        st.error("❌ Échec de la connexion")
+        st.exception(e)
